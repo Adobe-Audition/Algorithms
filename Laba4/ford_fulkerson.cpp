@@ -97,10 +97,6 @@ int main(int argc, char** argv) {
 
     std::string source_name = "S";
     std::string sink_name = "T";
-    if (argc >= 4) {
-        source_name = argv[2];
-        sink_name = argv[3];
-    }
 
     SizeType source = 0, sink = 0;
     bool found_source = false, found_sink = false;
