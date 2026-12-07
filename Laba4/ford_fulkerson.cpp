@@ -16,13 +16,14 @@ struct Edge {
     int capacity;
 };
 
-class FordFulkerson {
-private:
+struct FordFulkerson {
     int n;
     std::vector<std::vector<Edge>> adj;
 
-public:
-    FordFulkerson(int vertices) : n(vertices), adj(vertices) {}
+    FordFulkerson(int vertices) {
+    n = vertices;
+    adj.resize(vertices);
+    }
 
     void add_edge(int from, int to, int cap) {
         Edge a{to, (int)adj[to].size(), cap};
@@ -51,7 +52,7 @@ public:
                         parent_edge[edge.to] = i;
                         q.push(edge.to);
                     }
-                }
+                }   
             }
 
             if (parent[t] == -1) break;
